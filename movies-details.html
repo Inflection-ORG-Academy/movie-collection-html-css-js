@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="movies-details.css" />
+    <title>Movies Details</title>
+  </head>
+  <body>
+    <header id="mainHeader" class="px-40 py-20">
+      <section id="genresList"></section>
+    </header>
+
+    <main>
+      <section id="movie-details-hero" class="px-40"></section>
+    </main>
+    <script src="./main.js" defer></script>
+    <script>
+      function getMovieDetails(id) {
+        fetch(`https://api.themoviedb.org/3/movie/${id}?language=en-US`, {
+          method: "GET",
+          headers: headerOptions,
+        })
+          .then((res) => {
+            res.json().then((data) => {
+              if (!res.ok) {
+                return;
+              }
+
+              showHeroSec(data);
+            });
+          })
+          .catch((err) => {
+            console.log(err);
+          });
+      }
+
+      function showHeroSec(movie) {
+        const movieHeroSec = document.getElementById("movie-details-hero");
+
+        movieHeroSec.style.backgroundImage = `linear-gradient(to top, rgba(0,0,0,0.9) 10%, rgba(0, 0, 0, 0.4) 100%), url("https://media.themoviedb.org/t/p/original${movie.backdrop_path}")`;
+
+        movieHeroSec.innerHTML = `<img
+            src="https://media.themoviedb.org/t/p/w600_and_h900_bestv2${movie.poster_path}"
+            alt=""
+            title=""
+            />
+            <section>
+                <h1>${movie.title}</h1>
+                <p>Release Date : ${movie.release_date}</p>
+
+                <section>
+                    <p class="py-20"><i>${movie.tagline}</i></p>
+                    <h3>Overview</h3>
+                    <p>${movie.overview}</p>
+                </section>
+             </section>`;
+      }
+
+      window.addEventListener("load", () => {
+        const params = new URLSearchParams(window.location.search);
+        const mid = params.get("mid");
+
+        getMovieDetails(mid);
+      });
+    </script>
+  </body>
+</html>

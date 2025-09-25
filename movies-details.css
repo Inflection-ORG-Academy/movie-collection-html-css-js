@@ -1,0 +1,13 @@
+#movie-details-hero{
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 100vh;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+#movie-details-hero > img{
+    height: 350px;
+}
+

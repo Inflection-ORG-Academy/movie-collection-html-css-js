@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <!-- TODO: Add Favicon Icon Here -->
+    <title>Genres Movies Page</title>
+  </head>
+  <body>
+    <header id="mainHeader" class="px-40 py-20">
+      <section id="genresList"></section>
+    </header>
+
+    <main class="px-40 py-20">
+      <h1>Action Movies</h1>
+
+      <section class="grid-movies-container py-20" id="genMovies"></section>
+    </main>
+
+    <script src="./main.js" defer></script>
+
+    <script>
+      function getMoviesByGenID(id) {
+        fetch(
+          `https://api.themoviedb.org/3/discover/movie?include_adult=false&sort_by=popularity.desc&with_genres=${id}`,
+          {
+            method: "GET",
+            headers: headerOptions,
+          }
+        )
+          .then((res) => {
+            res.json().then((data) => {
+              console.log(data);
+              if (!res.ok) {
+                alert(data.status_message);
+                return;
+              }
+              renderCards(data.results);
+            });
+          })
+          .catch((err) => {
+            console.log(err);
+          });
+      }
+
+      function renderCards(movies = []) {
+        const genMoviesContainerEl = document.getElementById("genMovies");
+
+        for (let i = 1; i <= 20; i++) {
+          genMoviesContainerEl.innerHTML =
+            genMoviesContainerEl.innerHTML +
+            `<figure class="movie-card">
+        <a href="./movies-details.html?mid=${movies[i].id}">
+          <img
+            src="https://media.themoviedb.org/t/p/w500${movies[i].poster_path}}"
+          />
+          <figcaption class="movie-info">
+            <h3>${movies[i].title}</h3>
+            <p>
+             ${movies[i].overview}
+            </p>
+            <div class="release-date">Release:${movies[i].release_date}</div>
+          </figcaption>
+        </a>
+      </figure>`;
+        }
+      }
+
+      window.addEventListener("load", () => {
+        const params = new URLSearchParams(window.location.search);
+
+        const gname = params.get("gname") || "";
+
+        const mainHeading = document.querySelector("h1");
+        mainHeading.innerText = `${gname} Movies`;
+
+        getMoviesByGenID(params.get("gid"));
+      });
+    </script>
+  </body>
+</html>
