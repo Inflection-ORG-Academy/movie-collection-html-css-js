@@ -14,6 +14,19 @@
 
     <main>
       <section id="movie-details-hero" class="px-40"></section>
+      <section id="cast-sec">
+        <h3 class="px-40 py-20">Cast</h3>
+        <section
+          class="px-40 credit-card-container"
+          id="cast-card-container"
+        ></section>
+
+        <h3 class="px-40 py-20">Crew</h3>
+        <section
+          class="px-40 credit-card-container"
+          id="crew-card-container"
+        ></section>
+      </section>
     </main>
     <script src="./main.js" defer></script>
     <script>
@@ -29,6 +42,7 @@
               }
 
               showHeroSec(data);
+              updatePageTitle(data.title);
             });
           })
           .catch((err) => {
@@ -58,11 +72,64 @@
              </section>`;
       }
 
+      function getCastAndCrew(id) {
+        fetch(
+          `https://api.themoviedb.org/3/movie/${id}/credits?language=en-US`,
+          {
+            method: "GET",
+            headers: headerOptions,
+          }
+        )
+          .then((res) => {
+            res.json().then((data) => {
+              console.log(data);
+              if (!res.ok) {
+                console.log(data.status_message);
+                return;
+              }
+
+              renderCreditCard("cast-card-container", data.cast);
+              renderCreditCard("crew-card-container", data.crew);
+            });
+          })
+          .catch((err) => {
+            console.log(err);
+          });
+      }
+
+      function renderCreditCard(ElId, credits = []) {
+        const parentEl = document.getElementById(ElId);
+
+        for (let i = 0; i < credits.length; i++) {
+          if (credits[i].profile_path) {
+            parentEl.innerHTML =
+              parentEl.innerHTML +
+              `<figure class="credit-card">
+                <a href="./cast-details.html">
+              <img
+              src="https://image.tmdb.org/t/p/w342${credits[i].profile_path}"
+              alt=""
+              title=""
+              />
+            <figcaption class="px-20">
+              <h3>${credits[i].name}</h3>
+              <p>${credits[i].character || credits[i].job}</p>
+            </figcaption>
+            </a>
+            </figure>`;
+          }
+        }
+
+        console.log(parentEl);
+        console.log(credits);
+      }
+
       window.addEventListener("load", () => {
         const params = new URLSearchParams(window.location.search);
         const mid = params.get("mid");
 
         getMovieDetails(mid);
+        getCastAndCrew(mid);
       });
     </script>
   </body>

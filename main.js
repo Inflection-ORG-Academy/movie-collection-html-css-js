@@ -1,7 +1,6 @@
 console.log("Connected");
 
-const API_TOKEN =
-  "";
+const API_TOKEN = "";
 
 const headerOptions = {
   accept: "application/json",
@@ -37,6 +36,11 @@ function renderGenresBtns(genresArray) {
       genresContainerEl.innerHTML +
       `<button><a href="./genres-movies.html?gid=${genresArray[i].id}&gname=${genresArray[i].name}">${genresArray[i].name}</a></button>`;
   }
+}
+
+function updatePageTitle(title) {
+  const headTitleEl = document.querySelector("title");
+  headTitleEl.innerText = title;
 }
 
 window.addEventListener("load", () => {

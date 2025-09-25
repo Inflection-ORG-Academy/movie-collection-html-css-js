@@ -1,7 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Epunda+Slab:ital,wght@0,300..900;1,300..900&display=swap');
+
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: "Epunda Slab", serif;
 }
 
 /* Global CSS */
@@ -90,11 +93,16 @@ button{
       margin-top: 8px;
       color: #ffff4d;
     }
-
+.px-20{
+      padding-left: 20px;
+    padding-right: 20px;
+}
 .py-20{
     padding-top: 20px;
     padding-bottom: 20px;
 }
+
+
 
 .p-40{
     padding-top: 40px;

@@ -75,6 +75,8 @@
         const mainHeading = document.querySelector("h1");
         mainHeading.innerText = `${gname} Movies`;
 
+        updatePageTitle(`${gname} Movies`);
+
         getMoviesByGenID(params.get("gid"));
       });
     </script>
